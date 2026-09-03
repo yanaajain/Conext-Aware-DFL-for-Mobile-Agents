@@ -1,0 +1,47 @@
+{
+  "vehicle_id": "HYD_V1",
+  "city": "Chennai",
+  "context": "monsoon",
+  "dominant_digits": [
+    0,
+    1
+  ],
+  "rare_digit": null,
+  "rare_sample_count": 0,
+  "local_samples": 600,
+  "epochs": 1,
+  "samples_seen": 600,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "cpu_threads": 4,
+  "accuracy_before": 0.1815,
+  "per_digit_accuracy_before": {
+    "0": 0.7371428571428571,
+    "1": 1.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+  },
+  "training_loss": 1.0188016772270203,
+  "training_accuracy": 0.7983333333333333,
+  "accuracy_after": 0.203,
+  "per_digit_accuracy_after": {
+    "0": 0.9885714285714285,
+    "1": 0.9957264957264957,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+  },
+  "elapsed_seconds": 0.2877462999999807,
+  "output_checkpoint": "C:\\Users\\yanaj\\Desktop\\PJT-1\\location_based_dfl_mobile_agents_draft\\raspberry_pi_outputs\\HYD_V1_pi_trained_baseline_seed42.pt"
+}

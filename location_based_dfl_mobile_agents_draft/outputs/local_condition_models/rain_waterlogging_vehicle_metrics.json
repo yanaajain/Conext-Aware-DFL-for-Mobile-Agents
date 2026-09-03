@@ -1,0 +1,64 @@
+{
+  "checkpoint_format_version": 1,
+  "architecture": "small_mnist_cnn_v1",
+  "source_id": "RAIN_V1",
+  "city": "Chennai",
+  "context": "monsoon",
+  "weather_condition": "rain_waterlogging",
+  "abnormal_contexts": [
+    "normal_traffic",
+    "fog",
+    "urban_road_construction"
+  ],
+  "context_sample_counts": {
+    "fog": 30,
+    "monsoon": 510,
+    "normal_traffic": 30,
+    "urban_road_construction": 30
+  },
+  "digit_sample_counts": {
+    "0": 10,
+    "1": 11,
+    "2": 255,
+    "3": 255,
+    "4": 12,
+    "5": 10,
+    "6": 13,
+    "7": 12,
+    "8": 7,
+    "9": 15
+  },
+  "sample_count": 600,
+  "samples_seen": 1200,
+  "epochs": 2,
+  "training_loss": 1.4137944634755453,
+  "training_accuracy": 0.4575,
+  "primary_condition_accuracy": 0.11,
+  "mixed_condition_accuracy": 0.1155,
+  "primary_per_digit_accuracy": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 1.0,
+    "3": 0.004830917874396135,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+  },
+  "mixed_per_digit_accuracy": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.9954337899543378,
+    "3": 0.06280193236714976,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+  },
+  "elapsed_seconds": 0.4354709000326693,
+  "checkpoint": "C:\\Users\\yanaj\\Desktop\\PJT-1\\location_based_dfl_mobile_agents_draft\\outputs\\local_condition_models\\rain_waterlogging_vehicle_model.pt"
+}

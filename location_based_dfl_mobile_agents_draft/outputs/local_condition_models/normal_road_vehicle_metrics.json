@@ -1,0 +1,64 @@
+{
+  "checkpoint_format_version": 1,
+  "architecture": "small_mnist_cnn_v1",
+  "source_id": "NORMAL_V1",
+  "city": "Hyderabad",
+  "context": "normal_traffic",
+  "weather_condition": "normal_dry",
+  "abnormal_contexts": [
+    "occasional_rain",
+    "fog",
+    "urban_road_construction"
+  ],
+  "context_sample_counts": {
+    "fog": 30,
+    "normal_traffic": 510,
+    "occasional_rain": 30,
+    "urban_road_construction": 30
+  },
+  "digit_sample_counts": {
+    "0": 255,
+    "1": 255,
+    "2": 8,
+    "3": 12,
+    "4": 15,
+    "5": 9,
+    "6": 8,
+    "7": 17,
+    "8": 13,
+    "9": 8
+  },
+  "sample_count": 600,
+  "samples_seen": 1200,
+  "epochs": 2,
+  "training_loss": 1.1645476585626602,
+  "training_accuracy": 0.7675,
+  "primary_condition_accuracy": 0.2025,
+  "mixed_condition_accuracy": 0.2025,
+  "primary_per_digit_accuracy": {
+    "0": 0.9771428571428571,
+    "1": 1.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+  },
+  "mixed_per_digit_accuracy": {
+    "0": 0.9828571428571429,
+    "1": 0.9957264957264957,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+  },
+  "elapsed_seconds": 0.3068438000045717,
+  "checkpoint": "C:\\Users\\yanaj\\Desktop\\PJT-1\\location_based_dfl_mobile_agents_draft\\outputs\\local_condition_models\\normal_road_vehicle_model.pt"
+}

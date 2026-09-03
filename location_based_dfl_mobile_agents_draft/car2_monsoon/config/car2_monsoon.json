@@ -1,0 +1,28 @@
+{
+  "vehicle_id": "CAR2",
+  "city": "Chennai",
+  "context": {
+    "name": "monsoon",
+    "weather_condition": "rain_waterlogging",
+    "monsoon_fraction": 0.85,
+    "analogy": [
+      "rain streak noise",
+      "reduced contrast",
+      "light blur",
+      "lower-band waterlogging occlusion"
+    ]
+  },
+  "data_partition": {
+    "dominant_digits": [2, 3],
+    "dominant_fraction": 0.65,
+    "description": "Digits 2 and 3 model observations over-represented in Car 2's private data."
+  },
+  "training": {
+    "epochs": 5,
+    "samples": 3000,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "seed": 84,
+    "threads": 4
+  }
+}

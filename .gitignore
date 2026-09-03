@@ -1,0 +1,14 @@
+# Python environments and generated caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+
+# Downloaded datasets are reproducible and should not be versioned
+**/data/MNIST/
+
+# Local scratch files
+tmp/

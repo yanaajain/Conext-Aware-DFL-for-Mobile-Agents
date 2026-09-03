@@ -1,0 +1,45 @@
+{
+  "checkpoint_version": 1,
+  "architecture": "small_mnist_cnn_v1",
+  "source_id": "CAR2",
+  "city": "Chennai",
+  "context": "monsoon",
+  "weather_condition": "rain_waterlogging",
+  "shareable": true,
+  "sample_count": 3000,
+  "context_sample_counts": {
+    "monsoon": 2550,
+    "normal_abnormality": 450
+  },
+  "digit_sample_counts": {
+    "0": 140,
+    "1": 155,
+    "2": 943,
+    "3": 1007,
+    "4": 120,
+    "5": 109,
+    "6": 128,
+    "7": 146,
+    "8": 128,
+    "9": 124
+  },
+  "epochs": 5,
+  "training_loss": 0.236401305715243,
+  "training_accuracy": 0.922,
+  "monsoon_test_accuracy": 0.8876,
+  "per_digit_monsoon_accuracy": {
+    "0": 0.9591836734693877,
+    "1": 0.9348017621145375,
+    "2": 0.9525193798449613,
+    "3": 0.9762376237623762,
+    "4": 0.9236252545824847,
+    "5": 0.8710762331838565,
+    "6": 0.9144050104384134,
+    "7": 0.7947470817120622,
+    "8": 0.7669404517453798,
+    "9": 0.7750247770069376
+  },
+  "elapsed_seconds": 6.531836500042118,
+  "checkpoint_sha256": "a5a7745c6d36ab173227591a825bafbfbb9e8fb49e9f6aa42d82e090ea92ce43",
+  "checkpoint": "C:\\Users\\yanaj\\Desktop\\PJT-1\\location_based_dfl_mobile_agents_draft\\car2_monsoon\\models\\monsoon_model.pth"
+}

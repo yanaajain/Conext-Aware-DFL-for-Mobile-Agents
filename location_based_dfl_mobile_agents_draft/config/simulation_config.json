@@ -1,0 +1,41 @@
+{
+  "project_title": "Location-based Decentralized FL for Mobile Agents",
+  "random_seed": 42,
+  "number_of_vehicles": 10,
+  "number_of_rounds": 8,
+  "local_epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "communication_range_km": 2.0,
+  "minimum_context_similarity": 0.55,
+  "maximum_cache_size": 8,
+  "maximum_staleness_rounds": 4,
+  "minimum_relevance": 0.30,
+  "v2v_blending_alpha": 0.7,
+  "enable_cuda_if_available": true,
+  "samples_per_vehicle": 600,
+  "minority_class_fraction": 0.15,
+  "geofence_radius_km": 15.0,
+  "aggregation_radius_km": 5.0,
+  "context_similarity_weights": {
+    "location": 0.30,
+    "environment": 0.30,
+    "time": 0.10,
+    "freshness": 0.15,
+    "destination": 0.15
+  },
+  "cache_utility_weights": {
+    "context_similarity": 0.35,
+    "normalized_accuracy": 0.25,
+    "freshness": 0.20,
+    "destination_relevance": 0.20
+  },
+  "paths": {
+    "data_dir": "data",
+    "outputs_dir": "outputs",
+    "plots_dir": "outputs/plots",
+    "logs_dir": "outputs/logs",
+    "checkpoints_dir": "outputs/checkpoints",
+    "reports_dir": "outputs/reports"
+  }
+}

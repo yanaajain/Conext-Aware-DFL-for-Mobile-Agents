@@ -1,0 +1,7 @@
+weather_condition,unique_image_count,simulation_image_exposures,vehicle_count,vehicles,configured_contexts
+normal_dry,600,6600,4,CHE_V1;CHE_V2;HYD_V1;HYD_V2,dry_visibility;normal_traffic
+rain_waterlogging,1800,16200,6,CHE_V1;CHE_V2;HYD_V1;HYD_V2;KOL_V1;KOL_V2,frequent_rain;monsoon;monsoon_rain;occasional_rain;waterlogging
+fog_pollution,600,5400,2,CHE_V1;DEL_V2,fog;reduced_visibility
+congestion,1800,12000,4,BLR_V1;DEL_V1;HYD_V1;HYD_V2,dense_traffic;hitech_city_traffic;office_hour_congestion
+narrow_roads,600,3000,3,CHE_V1;CHE_V2;HYD_V2,narrow_roads;old_city_narrow_roads
+diversions_construction,600,4800,1,BLR_V2,urban_road_construction

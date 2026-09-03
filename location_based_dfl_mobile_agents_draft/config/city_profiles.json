@@ -1,0 +1,109 @@
+{
+  "Hyderabad": {
+    "city_id": "HYD",
+    "center": {"lat": 17.3850, "lon": 78.4867},
+    "entry": {"lat": 17.2500, "lon": 78.5000},
+    "exit": {"lat": 17.2000, "lon": 78.5200},
+    "toll_exit": {"lat": 17.1800, "lon": 78.5400},
+    "toll_entry": {"lat": 17.3000, "lon": 78.4800},
+    "aggregation_point": {
+      "name": "Hyderabad Central Traffic Junction",
+      "lat": 17.3850,
+      "lon": 78.4867
+    },
+    "contexts": [
+      "normal_traffic",
+      "office_hour_congestion",
+      "old_city_narrow_roads",
+      "hitech_city_traffic",
+      "dry_visibility",
+      "occasional_rain"
+    ],
+    "default_context": "normal_traffic"
+  },
+  "Chennai": {
+    "city_id": "CHE",
+    "center": {"lat": 13.0827, "lon": 80.2707},
+    "entry": {"lat": 13.2000, "lon": 80.2000},
+    "exit": {"lat": 13.0500, "lon": 80.1500},
+    "toll_exit": {"lat": 13.0400, "lon": 80.1400},
+    "toll_entry": {"lat": 13.2200, "lon": 80.1800},
+    "aggregation_point": {
+      "name": "Chennai Entry Toll and Junction",
+      "lat": 13.2000,
+      "lon": 80.2000
+    },
+    "contexts": [
+      "normal_traffic",
+      "narrow_roads",
+      "frequent_rain",
+      "monsoon",
+      "waterlogging",
+      "reduced_visibility"
+    ],
+    "default_context": "normal_traffic"
+  },
+  "Delhi": {
+    "city_id": "DEL",
+    "center": {"lat": 28.6139, "lon": 77.2090},
+    "entry": {"lat": 28.5000, "lon": 77.1000},
+    "exit": {"lat": 28.7000, "lon": 77.3000},
+    "toll_exit": {"lat": 28.7200, "lon": 77.3200},
+    "toll_entry": {"lat": 28.4800, "lon": 77.0800},
+    "aggregation_point": {
+      "name": "Delhi High-Traffic Junction",
+      "lat": 28.6139,
+      "lon": 77.2090
+    },
+    "contexts": [
+      "dense_traffic",
+      "fog",
+      "pollution_low_visibility",
+      "office_hour_congestion",
+      "dry_conditions"
+    ],
+    "default_context": "dense_traffic"
+  },
+  "Bangalore": {
+    "city_id": "BLR",
+    "center": {"lat": 12.9716, "lon": 77.5946},
+    "entry": {"lat": 13.0500, "lon": 77.5500},
+    "exit": {"lat": 12.9000, "lon": 77.6500},
+    "toll_exit": {"lat": 12.8800, "lon": 77.6600},
+    "toll_entry": {"lat": 13.0600, "lon": 77.5400},
+    "aggregation_point": {
+      "name": "Bangalore Urban Signal Aggregator",
+      "lat": 12.9716,
+      "lon": 77.5946
+    },
+    "contexts": [
+      "office_hour_congestion",
+      "slow_moving_traffic",
+      "frequent_diversions",
+      "moderate_rain",
+      "urban_road_construction"
+    ],
+    "default_context": "office_hour_congestion"
+  },
+  "Kolkata": {
+    "city_id": "KOL",
+    "center": {"lat": 22.5726, "lon": 88.3639},
+    "entry": {"lat": 22.6500, "lon": 88.3000},
+    "exit": {"lat": 22.5000, "lon": 88.4000},
+    "toll_exit": {"lat": 22.4800, "lon": 88.4200},
+    "toll_entry": {"lat": 22.6600, "lon": 88.2800},
+    "aggregation_point": {
+      "name": "Kolkata Traffic Junction",
+      "lat": 22.5726,
+      "lon": 88.3639
+    },
+    "contexts": [
+      "dense_traffic",
+      "monsoon_rain",
+      "narrow_roads",
+      "waterlogging",
+      "mixed_urban_traffic"
+    ],
+    "default_context": "dense_traffic"
+  }
+}

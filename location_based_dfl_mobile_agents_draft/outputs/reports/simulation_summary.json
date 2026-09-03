@@ -1,0 +1,54 @@
+{
+  "project_title": "Location-based Decentralized FL for Mobile Agents",
+  "final_local_accuracy": {
+    "HYD_V1": 0.2255,
+    "HYD_V2": 0.487,
+    "CHE_V1": 0.351,
+    "CHE_V2": 0.3725,
+    "DEL_V1": 0.3345,
+    "DEL_V2": 0.2895,
+    "BLR_V1": 0.458,
+    "BLR_V2": 0.3215,
+    "KOL_V1": 0.1645,
+    "KOL_V2": 0.185
+  },
+  "final_city_model_accuracy": {
+    "Hyderabad": 0.487,
+    "Chennai": 0.3725,
+    "Delhi": 0.3345,
+    "Bangalore": 0.458,
+    "Kolkata": 0.185
+  },
+  "total_communication_events": 82,
+  "accepted_v2v_exchanges": 82,
+  "rejected_v2v_exchanges": 0,
+  "models_cached_by_HYD_V1": [
+    "Hyderabad-office_hour_congestion",
+    "Chennai-normal_traffic",
+    "Hyderabad-dry_visibility",
+    "Intercity-normal_traffic",
+    "Chennai-monsoon",
+    "Chennai-narrow_roads",
+    "Chennai-frequent_rain",
+    "Chennai-reduced_visibility"
+  ],
+  "models_discarded_by_HYD_V1": [
+    "Hyderabad-old_city_narrow_roads discarded because relevance below threshold"
+  ],
+  "model_activated_when_HYD_V1_entered_Chennai": "Chennai-monsoon",
+  "reason_for_selecting_that_model": "Highest combined location, environment, freshness, and destination relevance score.",
+  "events": [
+    "[Round 3] HYD_V1 detected Hyderabad exit toll gate.",
+    "[Round 3] HYD_V1 uploaded Hyderabad-normal_traffic model.",
+    "[Round 3] HYD_V1 uploaded Hyderabad-office_hour_congestion model.",
+    "[Round 3] HYD_V1 uploaded Hyderabad-occasional_rain model.",
+    "[Round 3] HYD_V1 uploaded Hyderabad-hitech_city_traffic model.",
+    "[Round 3] Hyderabad-old_city_narrow_roads discarded because relevance below threshold.",
+    "[Round 3] Cached model Chennai-normal_traffic accepted with similarity 0.90.",
+    "[Round 3] Cached model Chennai-monsoon accepted with similarity 0.66.",
+    "[Round 3] Cached model Chennai-narrow_roads accepted with similarity 0.66.",
+    "[Round 6] HYD_V1 approaching Chennai.",
+    "[Round 7] HYD_V1 entered Chennai.",
+    "[Round 7] Chennai-monsoon cached model activated."
+  ]
+}

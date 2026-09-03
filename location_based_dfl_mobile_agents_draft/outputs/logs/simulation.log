@@ -1,0 +1,21 @@
+2026-08-22 13:50:14 | INFO | Project: Location-based Decentralized FL for Mobile Agents
+2026-08-22 13:50:14 | INFO | Simulation initialization started.
+2026-08-22 13:50:14 | INFO | Using device: cpu
+2026-08-22 13:50:14 | INFO | Created aggregation point: Hyderabad Central Traffic Junction
+2026-08-22 13:50:14 | INFO | Created aggregation point: Chennai Entry Toll and Junction
+2026-08-22 13:50:14 | INFO | Created aggregation point: Delhi High-Traffic Junction
+2026-08-22 13:50:14 | INFO | Created aggregation point: Bangalore Urban Signal Aggregator
+2026-08-22 13:50:14 | INFO | Created aggregation point: Kolkata Traffic Junction
+2026-08-22 13:50:15 | INFO | Data allocation summary written.
+2026-08-22 13:50:15 | INFO | Weather-condition dataset reports written: outputs\weather_condition_image_manifest.csv and outputs\weather_condition_image_counts.csv
+2026-08-22 13:50:15 | INFO | Created vehicle HYD_V1 in Hyderabad with context normal_traffic (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle HYD_V2 in Hyderabad with context office_hour_congestion (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle CHE_V1 in Chennai with context frequent_rain (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle CHE_V2 in Chennai with context narrow_roads (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle DEL_V1 in Delhi with context dense_traffic (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle DEL_V2 in Delhi with context fog (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle BLR_V1 in Bangalore with context office_hour_congestion (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle BLR_V2 in Bangalore with context urban_road_construction (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle KOL_V1 in Kolkata with context monsoon_rain (600 samples).
+2026-08-22 13:50:15 | INFO | Created vehicle KOL_V2 in Kolkata with context waterlogging (600 samples).
+2026-08-22 13:50:15 | INFO | Vehicles initialized: 10

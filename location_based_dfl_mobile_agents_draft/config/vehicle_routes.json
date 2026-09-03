@@ -1,0 +1,140 @@
+{
+  "vehicles": [
+    {
+      "vehicle_id": "HYD_V1",
+      "home_city": "Hyderabad",
+      "destination_city": "Chennai",
+      "travelling": true,
+      "dominant_digits": [0, 1],
+      "initial_context": "normal_traffic",
+      "communication_available": true,
+      "route_stages": [
+        {"round": 0, "stage": "hyd_city_driving", "city": "Hyderabad", "context": "normal_traffic", "lat": 17.3850, "lon": 78.4867},
+        {"round": 1, "stage": "hyd_office_hour", "city": "Hyderabad", "context": "office_hour_congestion", "lat": 17.3600, "lon": 78.4900},
+        {"round": 2, "stage": "approaching_hyd_exit", "city": "Hyderabad", "context": "normal_traffic", "lat": 17.2200, "lon": 78.5100},
+        {"round": 3, "stage": "hyd_exit_toll", "city": "Hyderabad", "context": "normal_traffic", "lat": 17.1800, "lon": 78.5400},
+        {"round": 4, "stage": "leaving_hyderabad", "city": "Hyderabad", "context": "dry_visibility", "lat": 16.5000, "lon": 79.0000},
+        {"round": 5, "stage": "intercity_travel", "city": "Intercity", "context": "normal_traffic", "lat": 15.0000, "lon": 79.5000},
+        {"round": 6, "stage": "approaching_chennai", "city": "Chennai", "context": "frequent_rain", "lat": 13.2500, "lon": 80.1500},
+        {"round": 7, "stage": "chennai_entry_and_monsoon", "city": "Chennai", "context": "monsoon", "lat": 13.0827, "lon": 80.2707}
+      ]
+    },
+    {
+      "vehicle_id": "HYD_V2",
+      "home_city": "Hyderabad",
+      "destination_city": "Hyderabad",
+      "travelling": false,
+      "dominant_digits": [1, 2],
+      "initial_context": "office_hour_congestion",
+      "communication_available": true,
+      "route_stages": [
+        {"round": 0, "stage": "hyd_city", "city": "Hyderabad", "context": "office_hour_congestion", "lat": 17.3900, "lon": 78.4800},
+        {"round": 1, "stage": "hyd_city", "city": "Hyderabad", "context": "office_hour_congestion", "lat": 17.3880, "lon": 78.4850},
+        {"round": 2, "stage": "hyd_city", "city": "Hyderabad", "context": "hitech_city_traffic", "lat": 17.4450, "lon": 78.3800},
+        {"round": 3, "stage": "hyd_city", "city": "Hyderabad", "context": "occasional_rain", "lat": 17.4000, "lon": 78.4700},
+        {"round": 4, "stage": "hyd_city", "city": "Hyderabad", "context": "normal_traffic", "lat": 17.3800, "lon": 78.4900},
+        {"round": 5, "stage": "hyd_city", "city": "Hyderabad", "context": "old_city_narrow_roads", "lat": 17.3600, "lon": 78.4750},
+        {"round": 6, "stage": "hyd_city", "city": "Hyderabad", "context": "normal_traffic", "lat": 17.3850, "lon": 78.4867},
+        {"round": 7, "stage": "hyd_city", "city": "Hyderabad", "context": "dry_visibility", "lat": 17.3900, "lon": 78.4880}
+      ]
+    },
+    {
+      "vehicle_id": "CHE_V1",
+      "home_city": "Chennai",
+      "destination_city": "Chennai",
+      "travelling": false,
+      "dominant_digits": [2, 3],
+      "initial_context": "frequent_rain",
+      "communication_available": true,
+      "route_stages": [
+        {"round": 0, "stage": "che_city", "city": "Chennai", "context": "frequent_rain", "lat": 13.0900, "lon": 80.2700},
+        {"round": 1, "stage": "che_city", "city": "Chennai", "context": "monsoon", "lat": 13.0850, "lon": 80.2750},
+        {"round": 2, "stage": "che_city", "city": "Chennai", "context": "narrow_roads", "lat": 13.0800, "lon": 80.2600},
+        {"round": 3, "stage": "che_city", "city": "Chennai", "context": "waterlogging", "lat": 13.1000, "lon": 80.2800},
+        {"round": 4, "stage": "che_city", "city": "Chennai", "context": "normal_traffic", "lat": 13.0827, "lon": 80.2707},
+        {"round": 5, "stage": "che_city", "city": "Chennai", "context": "monsoon", "lat": 13.0950, "lon": 80.2650},
+        {"round": 6, "stage": "che_entry_area", "city": "Chennai", "context": "monsoon", "lat": 13.2000, "lon": 80.2000},
+        {"round": 7, "stage": "che_city", "city": "Chennai", "context": "reduced_visibility", "lat": 13.0880, "lon": 80.2720}
+      ]
+    },
+    {
+      "vehicle_id": "CHE_V2",
+      "home_city": "Chennai",
+      "destination_city": "Chennai",
+      "travelling": false,
+      "dominant_digits": [3, 4],
+      "initial_context": "narrow_roads",
+      "communication_available": true,
+      "route_stages": [
+        {"round": 0, "stage": "che_city", "city": "Chennai", "context": "narrow_roads", "lat": 13.0700, "lon": 80.2500},
+        {"round": 1, "stage": "che_city", "city": "Chennai", "context": "normal_traffic", "lat": 13.0750, "lon": 80.2550},
+        {"round": 2, "stage": "che_city", "city": "Chennai", "context": "frequent_rain", "lat": 13.0780, "lon": 80.2680},
+        {"round": 3, "stage": "che_city", "city": "Chennai", "context": "monsoon", "lat": 13.0820, "lon": 80.2700},
+        {"round": 4, "stage": "che_city", "city": "Chennai", "context": "waterlogging", "lat": 13.0860, "lon": 80.2740},
+        {"round": 5, "stage": "che_city", "city": "Chennai", "context": "narrow_roads", "lat": 13.0900, "lon": 80.2600},
+        {"round": 6, "stage": "che_entry_area", "city": "Chennai", "context": "narrow_roads", "lat": 13.2100, "lon": 80.1900},
+        {"round": 7, "stage": "che_city", "city": "Chennai", "context": "normal_traffic", "lat": 13.0827, "lon": 80.2707}
+      ]
+    },
+    {
+      "vehicle_id": "DEL_V1",
+      "home_city": "Delhi",
+      "destination_city": "Delhi",
+      "travelling": false,
+      "dominant_digits": [4, 5],
+      "initial_context": "dense_traffic",
+      "communication_available": true,
+      "route_stages": []
+    },
+    {
+      "vehicle_id": "DEL_V2",
+      "home_city": "Delhi",
+      "destination_city": "Delhi",
+      "travelling": false,
+      "dominant_digits": [5, 6],
+      "initial_context": "fog",
+      "communication_available": true,
+      "route_stages": []
+    },
+    {
+      "vehicle_id": "BLR_V1",
+      "home_city": "Bangalore",
+      "destination_city": "Bangalore",
+      "travelling": false,
+      "dominant_digits": [6, 7],
+      "initial_context": "office_hour_congestion",
+      "communication_available": true,
+      "route_stages": []
+    },
+    {
+      "vehicle_id": "BLR_V2",
+      "home_city": "Bangalore",
+      "destination_city": "Bangalore",
+      "travelling": false,
+      "dominant_digits": [7, 8],
+      "initial_context": "urban_road_construction",
+      "communication_available": true,
+      "route_stages": []
+    },
+    {
+      "vehicle_id": "KOL_V1",
+      "home_city": "Kolkata",
+      "destination_city": "Kolkata",
+      "travelling": false,
+      "dominant_digits": [8, 9],
+      "initial_context": "monsoon_rain",
+      "communication_available": true,
+      "route_stages": []
+    },
+    {
+      "vehicle_id": "KOL_V2",
+      "home_city": "Kolkata",
+      "destination_city": "Kolkata",
+      "travelling": false,
+      "dominant_digits": [9, 0],
+      "initial_context": "waterlogging",
+      "communication_available": true,
+      "route_stages": []
+    }
+  ]
+}

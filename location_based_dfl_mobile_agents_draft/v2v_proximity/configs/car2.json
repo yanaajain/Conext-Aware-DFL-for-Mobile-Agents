@@ -1,0 +1,58 @@
+{
+  "vehicle": {
+    "id": "CAR2",
+    "city": "City_A",
+    "destination_city": "City_A",
+    "context": "monsoon",
+    "active_model": "/home/yana/car2_monsoon/models/monsoon_model.pth",
+    "runtime_dir": "/home/yana/car2_monsoon/runtime"
+  },
+  "peer": {
+    "id": "NORMAL_V1",
+    "tailscale_ip": "100.115.187.93",
+    "ble_address": "2C:CF:67:F2:0D:77"
+  },
+  "bluetooth": {
+    "transport": "bredr",
+    "scan_for_encounters": false,
+    "adapter_path": "/org/bluez/hci0",
+    "advertised_name": "DFL-CAR2",
+    "rssi_threshold_dbm": -84,
+    "enter_threshold_dbm": -84,
+    "exit_threshold_dbm": -87,
+    "rolling_window_samples": 5,
+    "baseline_calibration_medians": 5,
+    "approach_delta_db": 8,
+    "separation_drop_db": 8,
+    "exit_hold_seconds": 5,
+    "exit_required_medians": 4,
+    "signal_timeout_seconds": 0,
+    "required_hits": 3,
+    "hit_window_seconds": 30,
+    "minimum_hit_interval_seconds": 1,
+    "cooldown_seconds": 15
+  },
+  "transfer": {
+    "listen_host": "0.0.0.0",
+    "port": 8765,
+    "timeout_seconds": 20,
+    "require_shared_token": false,
+    "token_environment": "V2V_SHARED_TOKEN"
+  },
+  "zone_a": {
+    "enabled": true,
+    "simulation_id": "zone-a-city-a-two-vehicle",
+    "city": "City_A",
+    "minimum_context_similarity": 0.55,
+    "blending_alpha": 0.7,
+    "model_age_rounds": 0,
+    "max_model_age_rounds": 8,
+    "similarity_weights": {
+      "location": 0.3,
+      "environment": 0.3,
+      "time": 0.1,
+      "freshness": 0.15,
+      "destination": 0.15
+    }
+  }
+}

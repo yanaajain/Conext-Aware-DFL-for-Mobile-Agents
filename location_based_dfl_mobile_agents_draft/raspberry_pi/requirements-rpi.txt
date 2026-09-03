@@ -1,0 +1,3 @@
+# Install these together so pip selects a compatible CPU wheel pair.
+torch>=2.0
+torchvision>=0.15
