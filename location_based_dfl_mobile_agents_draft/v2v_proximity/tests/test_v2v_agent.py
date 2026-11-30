@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import sys
 import threading
@@ -17,6 +18,7 @@ from v2v_agent import (  # noqa: E402
     ModelServer,
     atomic_json,
     download_peer_model,
+    exchange_models_both_ways,
     load_torch_checkpoint,
     notify_peer_encounter,
     safe_component,
@@ -156,9 +158,12 @@ def test_encounter_notice_triggers_reciprocal_download(tmp_path: Path) -> None:
     }
 
     try:
-        assert notify_peer_encounter(notifier_config, token, -64) == {
-            "status": "accepted"
-        }
+        response = notify_peer_encounter(
+            notifier_config, token, -64, "exchange-test-1"
+        )
+        assert response["status"] == "completed"
+        assert response["exchange_id"] == "exchange-test-1"
+        assert response["peer_cache_result"]["event"] == "model_received"
         index_path = car2_runtime / "cache" / "index.json"
         deadline = time.monotonic() + 3
         while not index_path.is_file() and time.monotonic() < deadline:
@@ -174,3 +179,70 @@ def test_encounter_notice_triggers_reciprocal_download(tmp_path: Path) -> None:
         car1_server.shutdown()
         car1_server.server_close()
         car1_thread.join(timeout=2)
+
+
+def test_bilateral_exchange_waits_for_both_caches(tmp_path: Path) -> None:
+    car1_model = tmp_path / "car1.pt"
+    car2_model = tmp_path / "car2.pt"
+    checkpoint(car1_model, "CAR1")
+    checkpoint(car2_model, "CAR2")
+    token = "c" * 32
+    car1_runtime = tmp_path / "car1-runtime"
+    car2_runtime = tmp_path / "car2-runtime"
+    car1_config = {
+        "vehicle": {
+            "id": "CAR1",
+            "city": "City_A",
+            "context": "normal",
+            "active_model": str(car1_model),
+            "runtime_dir": str(car1_runtime),
+        },
+        "peer": {
+            "id": "CAR2",
+            "tailscale_ip": "127.0.0.1",
+            "ble_address": "00:11:22:33:44:55",
+        },
+        "transfer": {"timeout_seconds": 5},
+    }
+    car2_config = {
+        "vehicle": {
+            "id": "CAR2",
+            "city": "City_A",
+            "context": "monsoon",
+            "active_model": str(car2_model),
+            "runtime_dir": str(car2_runtime),
+        },
+        "peer": {
+            "id": "CAR1",
+            "tailscale_ip": "127.0.0.1",
+            "ble_address": "00:11:22:33:44:66",
+        },
+        "transfer": {"timeout_seconds": 5},
+    }
+    car1_server = ModelServer(("127.0.0.1", 0), car1_config, token)
+    car2_server = ModelServer(("127.0.0.1", 0), car2_config, token)
+    car1_config["transfer"]["port"] = car2_server.server_port
+    car2_config["transfer"]["port"] = car1_server.server_port
+    threads = [
+        threading.Thread(target=car1_server.serve_forever, daemon=True),
+        threading.Thread(target=car2_server.serve_forever, daemon=True),
+    ]
+    for thread in threads:
+        thread.start()
+
+    try:
+        result = asyncio.run(exchange_models_both_ways(car1_config, token, -60))
+    finally:
+        car2_server.shutdown()
+        car2_server.server_close()
+        car1_server.shutdown()
+        car1_server.server_close()
+        for thread in threads:
+            thread.join(timeout=2)
+
+    assert result["event"] == "bilateral_model_exchange_completed"
+    assert result["directions_completed"] == ["CAR2->CAR1", "CAR1->CAR2"]
+    assert result["local_cache_result"]["event"] == "model_received"
+    assert result["peer_cache_result"]["event"] == "model_received"
+    assert json.loads((car1_runtime / "cache" / "index.json").read_text())["entries"]
+    assert json.loads((car2_runtime / "cache" / "index.json").read_text())["entries"]

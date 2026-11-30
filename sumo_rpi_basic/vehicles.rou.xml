@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!-- Each SUMO vehicle represents one mobile Raspberry Pi in NetSim. -->
+    <vType id="rpiNode"
+           vClass="passenger"
+           accel="1.0"
+           decel="2.5"
+           sigma="0.2"
+           length="2.0"
+           minGap="2.0"
+           maxSpeed="5.0"/>
+
+    <!-- Repeated edges keep every RPi node moving for the full 120-second run. -->
+    <route id="route_rpi_1" edges="E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3"/>
+    <route id="route_rpi_2" edges="E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0"/>
+    <route id="route_rpi_3" edges="E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1"/>
+    <route id="route_rpi_4" edges="E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2 E3 E0 E1 E2"/>
+
+    <vehicle id="Vehicle_1" type="rpiNode" route="route_rpi_1" depart="0" departLane="free" color="1,0,0"/>
+    <vehicle id="Vehicle_2" type="rpiNode" route="route_rpi_2" depart="0" departLane="free" color="0,0,1"/>
+    <vehicle id="Vehicle_3" type="rpiNode" route="route_rpi_3" depart="0" departLane="free" color="0,0.8,0"/>
+    <vehicle id="Vehicle_4" type="rpiNode" route="route_rpi_4" depart="0" departLane="free" color="1,0.6,0"/>
+</routes>

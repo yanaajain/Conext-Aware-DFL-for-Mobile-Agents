@@ -6,6 +6,10 @@ the configured peer. Repeated RSSI observations above a configurable threshold
 trigger parallel model downloads over Tailscale. Each received model passes a
 context-similarity gate, is checksum validated, cached, and blended into a
 candidate checkpoint. The vehicle's active model is never changed.
+
+Optional experiment metadata is copied into the JSONL event stream so measured
+two-Pi runs can be compared and graphed without changing the communication
+path. Bluetooth remains the encounter trigger.
 """
 
 import argparse
@@ -19,11 +23,13 @@ import os
 import re
 import signal
 import statistics
+import sys
 import tempfile
 import threading
 import time
 import urllib.error
 import urllib.request
+import uuid
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -334,6 +340,9 @@ class ModelRequestHandler(BaseHTTPRequestHandler):
             median_rssi = message.get("median_rssi_dbm")
             if median_rssi is not None:
                 median_rssi = float(median_rssi)
+            exchange_id = message.get("exchange_id")
+            if exchange_id is not None:
+                exchange_id = safe_component(exchange_id)
         except (ValueError, json.JSONDecodeError) as exc:
             self._error(HTTPStatus.BAD_REQUEST, str(exc))
             return
@@ -376,36 +385,39 @@ class ModelRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(payload)
             return
 
-        def receive_peer_model() -> None:
-            try:
-                result = download_peer_model(
-                    self.server.config, self.server.token, rssi
-                )
-                print("Peer-triggered reciprocal exchange:", flush=True)
-                print(json.dumps(result, indent=2), flush=True)
-            except Exception as exc:
-                runtime_dir = Path(self.server.config["vehicle"]["runtime_dir"])
-                record = {
-                    "timestamp_utc": utc_now(),
-                    "event": "reciprocal_model_exchange_failed",
-                    "local_vehicle": self.server.config["vehicle"]["id"],
-                    "peer_vehicle": self.server.config["peer"]["id"],
-                    "rssi_dbm": rssi,
-                    "error": str(exc),
-                }
-                append_encounter(runtime_dir, record)
-                if self.server.config.get("zone_a", {}).get("enabled", False):
-                    append_zone_a_log(self.server.config, record)
-                restore_runtime_ownership(self.server.config)
-                print(json.dumps(record, indent=2), flush=True)
+        try:
+            result = download_peer_model(
+                self.server.config, self.server.token, rssi, exchange_id
+            )
+            print("Peer-triggered reciprocal cache pipeline completed:", flush=True)
+            print(json.dumps(result, indent=2), flush=True)
+        except Exception as exc:
+            runtime_dir = Path(self.server.config["vehicle"]["runtime_dir"])
+            record = {
+                "timestamp_utc": utc_now(),
+                "event": "reciprocal_model_exchange_failed",
+                "exchange_id": exchange_id,
+                "local_vehicle": self.server.config["vehicle"]["id"],
+                "peer_vehicle": self.server.config["peer"]["id"],
+                "rssi_dbm": rssi,
+                "error": str(exc),
+            }
+            append_encounter(runtime_dir, record)
+            if self.server.config.get("zone_a", {}).get("enabled", False):
+                append_zone_a_log(self.server.config, record)
+            restore_runtime_ownership(self.server.config)
+            print(json.dumps(record, indent=2), flush=True)
+            self._error(HTTPStatus.BAD_GATEWAY, str(exc))
+            return
 
-        threading.Thread(
-            target=receive_peer_model,
-            name="reciprocal-model-download",
-            daemon=True,
-        ).start()
-        payload = json.dumps({"status": "accepted"}).encode("utf-8")
-        self.send_response(HTTPStatus.ACCEPTED)
+        payload = json.dumps(
+            {
+                "status": "completed",
+                "exchange_id": exchange_id,
+                "peer_cache_result": result,
+            }
+        ).encode("utf-8")
+        self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
@@ -463,11 +475,26 @@ def append_zone_a_log(
     """Write the experiment-specific, line-delimited simulation record."""
 
     runtime_dir = Path(config["vehicle"]["runtime_dir"])
+    zone_settings = config.get("zone_a", {})
+    experiment = config.get("_experiment", {})
     enriched = {
         "simulation_id": config.get("zone_a", {}).get(
             "simulation_id", "zone-a-city-a-two-vehicle"
         ),
         "scope": "Zone A / City A / intra-city V2V",
+        "experiment_id": experiment.get("id"),
+        "scenario": experiment.get("scenario"),
+        "trial": experiment.get("trial"),
+        "encounter_trigger": "classic_bluetooth",
+        "model_transfer": "http_over_configured_peer_network",
+        "algorithm": {
+            "minimum_context_similarity": zone_settings.get(
+                "minimum_context_similarity"
+            ),
+            "blending_alpha": zone_settings.get("blending_alpha"),
+            "model_age_rounds": zone_settings.get("model_age_rounds"),
+            "max_model_age_rounds": zone_settings.get("max_model_age_rounds"),
+        },
         **record,
     }
     destination = runtime_dir / "zone_a_simulation.jsonl"
@@ -479,7 +506,10 @@ def append_zone_a_log(
 
 
 def download_peer_model(
-    config: dict[str, Any], token: str | None, rssi: int | None
+    config: dict[str, Any],
+    token: str | None,
+    rssi: int | None,
+    exchange_id: str | None = None,
 ) -> dict[str, Any]:
     pipeline_started = time.perf_counter()
     peer = config["peer"]
@@ -520,6 +550,7 @@ def download_peer_model(
             result = {
                 "timestamp_utc": utc_now(),
                 "event": "zone_a_context_gate_rejected",
+                "exchange_id": exchange_id,
                 "local_vehicle": config["vehicle"]["id"],
                 "peer_vehicle": peer["id"],
                 "rssi_dbm": rssi,
@@ -578,6 +609,7 @@ def download_peer_model(
         result = {
             "timestamp_utc": utc_now(),
             "event": "model_already_cached",
+            "exchange_id": exchange_id,
             "local_vehicle": config["vehicle"]["id"],
             "peer_vehicle": peer["id"],
             "rssi_dbm": rssi,
@@ -677,6 +709,7 @@ def download_peer_model(
     result = {
         "timestamp_utc": received_at,
         "event": "model_received",
+        "exchange_id": exchange_id,
         "local_vehicle": config["vehicle"]["id"],
         "peer_vehicle": peer["id"],
         "peer_ip": peer["tailscale_ip"],
@@ -703,15 +736,22 @@ def download_peer_model(
 
 
 def notify_peer_encounter(
-    config: Mapping[str, Any], token: str | None, rssi: int
+    config: Mapping[str, Any],
+    token: str | None,
+    rssi: int | None,
+    exchange_id: str | None = None,
 ) -> dict[str, Any]:
-    """Ask the peer to pull this vehicle's local model into its own cache."""
+    """Ask the peer to cache this model and wait for completion."""
 
     peer = config["peer"]
     transfer = config["transfer"]
     url = f"http://{peer['tailscale_ip']}:{int(transfer['port'])}/encounter"
     payload = json.dumps(
-        {"source_id": config["vehicle"]["id"], "rssi_dbm": rssi}
+        {
+            "source_id": config["vehicle"]["id"],
+            "rssi_dbm": rssi,
+            "exchange_id": exchange_id,
+        }
     ).encode("utf-8")
     headers = {"Content-Type": "application/json"}
     if token:
@@ -724,12 +764,77 @@ def notify_peer_encounter(
     )
     with urllib.request.urlopen(
         encounter_request,
-        timeout=float(transfer.get("timeout_seconds", 20)),
+        timeout=float(
+            transfer.get(
+                "bilateral_timeout_seconds",
+                2 * float(transfer.get("timeout_seconds", 20)) + 10,
+            )
+        ),
     ) as response:
         result = json.loads(response.read().decode("utf-8"))
-    if result.get("status") != "accepted":
-        raise ValueError(f"Peer rejected reciprocal exchange: {result}")
+    if result.get("status") != "completed":
+        raise ValueError(f"Peer did not complete reciprocal exchange: {result}")
+    if exchange_id is not None and result.get("exchange_id") != exchange_id:
+        raise ValueError("Peer returned a different bilateral exchange ID")
     return result
+
+
+async def exchange_models_both_ways(
+    config: dict[str, Any], token: str | None, rssi: int | None
+) -> dict[str, Any]:
+    """Complete and verify both cache directions for one encounter."""
+
+    exchange_id = uuid.uuid4().hex
+    local_result, peer_response = await asyncio.gather(
+        asyncio.to_thread(
+            download_peer_model, config, token, rssi, exchange_id
+        ),
+        asyncio.to_thread(
+            notify_peer_encounter, config, token, rssi, exchange_id
+        ),
+        return_exceptions=True,
+    )
+    failures: list[str] = []
+    if isinstance(local_result, Exception):
+        failures.append(f"{config['vehicle']['id']} cache pipeline: {local_result}")
+    if isinstance(peer_response, Exception):
+        failures.append(f"{config['peer']['id']} cache pipeline: {peer_response}")
+    if failures:
+        raise RuntimeError(f"bilateral exchange {exchange_id} failed: {'; '.join(failures)}")
+
+    peer_result = peer_response.get("peer_cache_result")
+    if not isinstance(peer_result, dict):
+        raise RuntimeError(
+            f"bilateral exchange {exchange_id} returned no peer cache result"
+        )
+    record = {
+        "timestamp_utc": utc_now(),
+        "event": "bilateral_model_exchange_completed",
+        "exchange_id": exchange_id,
+        "local_vehicle": config["vehicle"]["id"],
+        "peer_vehicle": config["peer"]["id"],
+        "rssi_dbm": rssi,
+        "local_cache_event": local_result.get("event"),
+        "peer_cache_event": peer_result.get("event"),
+        "directions_completed": [
+            f"{config['peer']['id']}->{config['vehicle']['id']}",
+            f"{config['vehicle']['id']}->{config['peer']['id']}",
+        ],
+        "active_models_unchanged": bool(
+            local_result.get("active_model_unchanged")
+            and peer_result.get("active_model_unchanged")
+        ),
+    }
+    runtime_dir = Path(config["vehicle"]["runtime_dir"])
+    append_encounter(runtime_dir, record)
+    if config.get("zone_a", {}).get("enabled", False):
+        append_zone_a_log(config, record)
+    restore_runtime_ownership(config)
+    return {
+        **record,
+        "local_cache_result": local_result,
+        "peer_cache_result": peer_result,
+    }
 
 
 def notify_peer_proximity_state(
@@ -1107,31 +1212,17 @@ class ProximityMonitor:
             flush=True,
         )
         try:
-            local_result, reciprocal_result = await asyncio.gather(
-                asyncio.to_thread(
-                    download_peer_model, self.config, self.token, rssi
-                ),
-                asyncio.to_thread(
-                    notify_peer_encounter, self.config, self.token, rssi
-                ),
-                return_exceptions=True,
+            result = await exchange_models_both_ways(
+                self.config, self.token, rssi
             )
-            failures: list[str] = []
-            if isinstance(local_result, Exception):
-                failures.append(f"local cache pipeline: {local_result}")
-            else:
-                print("Local cache pipeline:", flush=True)
-                print(json.dumps(local_result, indent=2), flush=True)
-            if isinstance(reciprocal_result, Exception):
-                failures.append(f"peer cache pipeline: {reciprocal_result}")
-            else:
-                print(
-                    "Peer cache pipeline accepted: "
-                    + json.dumps(reciprocal_result),
-                    flush=True,
-                )
-            if failures:
-                raise RuntimeError("; ".join(failures))
+            print(
+                "BILATERAL SHARING COMPLETED: "
+                f"exchange_id={result['exchange_id']} | "
+                f"{result['directions_completed'][0]}={result['local_cache_event']} | "
+                f"{result['directions_completed'][1]}={result['peer_cache_event']}",
+                flush=True,
+            )
+            print(json.dumps(result, indent=2), flush=True)
         except Exception as exc:
             runtime_dir = Path(self.config["vehicle"]["runtime_dir"])
             record = {
@@ -1323,6 +1414,21 @@ def print_status(config: dict[str, Any]) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument(
+        "--experiment-id",
+        help="identifier copied into measured JSONL records",
+    )
+    parser.add_argument(
+        "--scenario",
+        default="zone_a_normal_monsoon",
+        help="scenario label copied into measured JSONL records",
+    )
+    parser.add_argument(
+        "--trial",
+        type=int,
+        default=1,
+        help="positive trial number copied into measured JSONL records",
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--scan-only",
@@ -1330,7 +1436,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="advertise and print peer RSSI without transferring a model",
     )
     mode.add_argument("--serve-only", action="store_true", help="run only the model server")
-    mode.add_argument("--exchange-now", action="store_true", help="download the peer model now")
+    mode.add_argument(
+        "--exchange-now",
+        action="store_true",
+        help="perform a bilateral model exchange now (peer server must be running)",
+    )
     mode.add_argument("--status", action="store_true", help="show active and cached models")
     mode.add_argument("--self-test", action="store_true", help="validate config and local model")
     return parser
@@ -1338,7 +1448,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     args = build_parser().parse_args()
+    if args.trial < 1:
+        raise SystemExit("--trial must be positive")
     config = load_config(args.config)
+    config["_experiment"] = {
+        "id": args.experiment_id,
+        "scenario": args.scenario,
+        "trial": args.trial,
+    }
     manifest = public_manifest(config)
     if args.self_test:
         print(
@@ -1359,8 +1476,17 @@ def main() -> int:
 
     token = None if args.scan_only else shared_token(config)
     if args.exchange_now:
-        print(json.dumps(download_peer_model(config, token, None), indent=2))
-        return 0
+        server = start_model_server(config, token)
+        try:
+            result = asyncio.run(exchange_models_both_ways(config, token, None))
+            print(json.dumps(result, indent=2))
+            return 0
+        except Exception as exc:
+            print(f"Bilateral exchange failed: {exc}", file=sys.stderr)
+            return 1
+        finally:
+            server.shutdown()
+            server.server_close()
 
     server = None
     if not args.scan_only:

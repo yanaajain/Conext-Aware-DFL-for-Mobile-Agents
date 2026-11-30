@@ -118,6 +118,35 @@ pytest tests -v
 | `outputs/reports/simulation_summary.json` | Final summary |
 | `outputs/checkpoints/*.pt` | Lightweight model checkpoints |
 
+## Generate paper graphs
+
+The paper graph script separates recorded results from analytical sensitivity
+curves, so a formula-generated curve is not mistaken for a hardware
+measurement:
+
+```bash
+python generate_paper_graphs.py
+```
+
+It writes publication-ready PNG and PDF figures, the plotted values, and a
+source-classification manifest under `outputs/paper_graphs/`. The default
+analytical parameters can be changed explicitly, for example:
+
+```bash
+python generate_paper_graphs.py --delta 0.9 --kappa 0.2 --relevance-threshold 0.55 --beta-cap 0.7
+```
+
+Figures 1-3 use the completed Zone A configuration or existing simulation
+reports. Figures 4-7 are analytical sensitivity/trade-off plots for the new
+mathematical algorithm and are labelled accordingly.
+
+Measured two-Raspberry-Pi model-sharing and cache runs have a separate graph
+pipeline under `v2v_proximity/`. Its launcher records graph-ready exchange
+attempts, and `v2v_proximity/plot_model_sharing_results.py` converts combined
+Pi summaries into a paper-style two-panel PNG/PDF without presenting analytical
+or invented values as hardware results. See `v2v_proximity/README.md` for the
+paired commands and trial procedure.
+
 ## Limitations of this draft
 
 - GPS, toll gates, and V2V range are simulated, not measured from hardware  

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <!-- Clockwise road loop -->
+    <edge id="E0" from="J0" to="J1" priority="1" numLanes="1" speed="5"/>
+    <edge id="E1" from="J1" to="J2" priority="1" numLanes="1" speed="5"/>
+    <edge id="E2" from="J2" to="J3" priority="1" numLanes="1" speed="5"/>
+    <edge id="E3" from="J3" to="J0" priority="1" numLanes="1" speed="5"/>
+
+    <!-- Counter-clockwise road loop -->
+    <edge id="E0R" from="J1" to="J0" priority="1" numLanes="1" speed="5"/>
+    <edge id="E1R" from="J2" to="J1" priority="1" numLanes="1" speed="5"/>
+    <edge id="E2R" from="J3" to="J2" priority="1" numLanes="1" speed="5"/>
+    <edge id="E3R" from="J0" to="J3" priority="1" numLanes="1" speed="5"/>
+</edges>

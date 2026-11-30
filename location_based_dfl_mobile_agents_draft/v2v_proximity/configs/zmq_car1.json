@@ -1,0 +1,37 @@
+{
+  "vehicle": {
+    "id": "NORMAL_V1",
+    "city": "City_A",
+    "destination_city": "City_A",
+    "context": "normal_traffic",
+    "active_model": "/home/yana/NORMAL_V1_rpi5/raspberry_pi_runtime/active/model.pt",
+    "runtime_dir": "/home/yana/NORMAL_V1_rpi5/raspberry_pi_runtime"
+  },
+  "peer": {
+    "id": "CAR2",
+    "mesh_ip": "172.20.10.5"
+  },
+  "zeromq": {
+    "listen_host": "*",
+    "port": 8766,
+    "timeout_seconds": 30,
+    "require_shared_token": false,
+    "token_environment": "V2V_SHARED_TOKEN"
+  },
+  "zone_a": {
+    "enabled": true,
+    "simulation_id": "zone-a-city-a-two-vehicle-zmq",
+    "city": "City_A",
+    "minimum_context_similarity": 0.55,
+    "blending_alpha": 0.7,
+    "model_age_rounds": 0,
+    "max_model_age_rounds": 8,
+    "similarity_weights": {
+      "location": 0.3,
+      "environment": 0.3,
+      "time": 0.1,
+      "freshness": 0.15,
+      "destination": 0.15
+    }
+  }
+}
